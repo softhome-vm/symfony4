@@ -1,3 +1,22 @@
-body {
-    background-color: skyblue;
+nav ul li a[role="button"] {
+    margin-bottom: 0;
+}
+
+.flash {
+    padding: var(--pico-spacing);
+    margin-bottom: var(--pico-spacing);
+    border-left: 4px solid var(--pico-primary-background);
+}
+
+.flash-success {
+    border-left-color: #2e7d32;
+}
+
+.flash-error {
+    border-left-color: #c62828;
+}
+
+td a[role="button"] {
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 0;
 }

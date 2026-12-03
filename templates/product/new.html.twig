@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Добавить товар — Склад{% endblock %}
+
+{% block body %}
+    <hgroup>
+        <h1>Добавить товар на склад</h1>
+        <p>Товар сразу попадает на один выбранный склад.</p>
+    </hgroup>
+
+    {% if error %}
+        <article class="flash flash-error">{{ error }}</article>
+    {% endif %}
+
+    {% if warehouses is empty %}
+        <p>Сначала добавьте склад.</p>
+    {% else %}
+        <form action="{{ path('product_create') }}" method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token('product_new') }}">
+
+            <label for="name">Название</label>
+            <input id="name" name="name" type="text" required>
+
+            <label for="description">Описание</label>
+            <textarea id="description" name="description" rows="3" required></textarea>
+
+            <div class="grid">
+                <div>
+                    <label for="price">Цена</label>
+                    <input id="price" name="price" type="text" inputmode="decimal" placeholder="1499.90" required>
+                </div>
+                <div>
+                    <label for="weight">Вес, кг</label>
+                    <input id="weight" name="weight" type="text" inputmode="decimal" placeholder="0.750" required>
+                </div>
+            </div>
+
+            <label for="warehouse">Склад</label>
+            <select id="warehouse" name="warehouse" required>
+                <option value="">Выберите склад</option>
+                {% for warehouse in warehouses %}
+                    <option value="{{ warehouse.id }}">{{ warehouse.name }}</option>
+                {% endfor %}
+            </select>
+
+            <div class="grid">
+                <a href="{{ path('product_index') }}" role="button" class="secondary outline">Отмена</a>
+                <button type="submit">Сохранить</button>
+            </div>
+        </form>
+    {% endif %}
+{% endblock %}
